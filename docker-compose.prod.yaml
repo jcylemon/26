@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: store
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    volumes:
+      - "postgres_data:/var/lib/postgresql/data"
+    restart: "none"
+    
+
+  api:
+    build:
+      context: .
+      dockerfile: dockerfile
+    command: sh -c "alembic upgrade head && python -m src.index"
+    ports:
+      - "18800:18800"
+    # network_mode: host # for Linux
+    env_file: .env
+    restart: "none"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

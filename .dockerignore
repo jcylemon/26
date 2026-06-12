@@ -1,0 +1,7 @@
+.venv
+.vscode
+__pycache__
+.env.*
+.git
+.gitignore
+docker*
