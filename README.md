@@ -1,0 +1,137 @@
+# Marketplace API
+
+RESTful API для маркетплейса, разработанный на FastAPI с поддержкой управления продуктами, покупками и статистикой.
+
+## 📋 Описание модулей
+
+### 1. **Products** (`src/modules/products/`)
+Управление каталогом товаров.
+- **controller.py** — API endpoints для продуктов (создание, получение, обновление)
+- **service.py** — бизнес-логика работы с продуктами
+- **model.py** — ORM модель базы данных
+- **schemas.py** — Pydantic схемы для валидации
+
+### 2. **Purchase** (`src/modules/purchase/`)
+Управление закупками и покупками товаров.
+- **controller.py** — API endpoints для покупок
+- **model.py** — ORM модель для отслеживания закупок
+
+### 3. **Statistics** (`src/modules/statistics/`)
+Аналитика и статистика по продажам.
+- **controller.py** — API endpoint для получения статистики
+- **service.py** — расчет метрик и аналитики
+
+## 🗄️ Инфраструктура
+
+### Database (`src/infra/db/`)
+Конфигурация подключения и работы с PostgreSQL через SQLAlchemy.
+
+### AI (`src/infra/ai/`)
+Модули для интеграции с AI сервисами.
+
+## 🚀 Быстрый старт
+
+### Требования
+- Python 3.x
+- PostgreSQL
+- pip
+
+### Установка зависимостей
+```bash
+pip install -r requirements.txt
+```
+
+### Конфигурация
+Создайте файл `.env` на основе `.env.example`:
+```bash
+cp .env.example .env
+```
+
+Заполните переменные окружения:
+```
+SERVER_PORT=18800
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=your_db_user
+DB_PASS=your_db_password
+DB_NAME=marketplace
+```
+
+### Миграции БД
+```bash
+# Применить миграции
+alembic upgrade head
+
+# Создать новую миграцию
+alembic revision --autogenerate -m "description"
+```
+
+### Заполнение тестовых данных
+```bash
+python seed/seed.py
+```
+
+### Запуск приложения
+
+**Локально:**
+```bash
+python src/index.py
+```
+
+**Через Docker:**
+```bash
+# Dev окружение
+docker-compose -f docker-compose.dev.yaml up
+
+# Prod окружение
+docker-compose -f docker-compose.prod.yaml up
+```
+
+Приложение будет доступно по адресу: `http://localhost:18800`
+
+## 🧪 Тестирование
+
+Запуск тестов API:
+```bash
+python test/api_test.py
+```
+
+## 📡 API Endpoints
+
+- `POST /api/v1/products` — создать товар
+- `GET /api/v1/products` — получить все товары
+- `POST /api/v1/purchase/buy` — купить товар (параметры: `product_id`, `quantity`)
+- `GET /api/v1/statistics` — получить статистику
+
+## 📁 Структура проекта
+
+```
+.
+├── src/
+│   ├── app.py              # FastAPI приложение
+│   ├── index.py            # Точка входа
+│   ├── constants.py        # Конфигурация
+│   ├── modules/            # Бизнес-логика
+│   │   ├── products/
+│   │   ├── purchase/
+│   │   └── statistics/
+│   ├── routes/             # API routes
+│   │   └── v1/
+│   └── infra/              # Инфраструктура
+│       ├── db/
+│       └── ai/
+├── seed/                   # Скрипты для заполнения БД
+├── test/                   # Тесты
+├── alembic/                # Миграции БД
+├── requirements.txt        # Зависимости
+└── docker-compose*.yaml    # Docker конфигурация
+```
+
+## 🛠️ Технологический стек
+
+- **FastAPI** — фреймворк для REST API
+- **SQLAlchemy** — ORM
+- **PostgreSQL** — база данных
+- **Alembic** — миграции БД
+- **Uvicorn** — ASGI сервер
+- **Pydantic** — валидация данных
