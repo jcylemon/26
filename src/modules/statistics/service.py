@@ -2,7 +2,6 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 from src.modules.products.model import Product
 from src.modules.purchase.model import Purchase
-from src.infra.ai.client import ai_client
 
 
 def get_statistics(db: Session):
@@ -26,10 +25,7 @@ def get_statistics(db: Session):
             }
         )
 
-    ai_analysis = ai_client.analyze_expenses(total)
-
     return {
         "by_category": by_category,
         "total": total,
-        "ai_analysis": ai_analysis,
     }
